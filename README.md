@@ -2,7 +2,7 @@
 
 **Does one AQI category hide different pollution mixes across cities?**
 
-ANLY 530 Machine Learning, Harrisburg University. KA1 conference-paper project (individual). Author: Rama Aneesh Tumuluri.
+ANLY 530 Machine Learning, Harrisburg University. KA1 conference-paper project (individual). Author: Rama.
 
 ## Research questions
 
@@ -33,7 +33,12 @@ data/global_air_pollution_dataset.csv
 ├── CONTRIBUTION.md
 ├── .gitignore
 ├── data/                      # put the Kaggle CSV here (not tracked by git)
-└── ANLY530_Air_Pollution_Profiles_Combined.ipynb
+├── figures/                   # figures used in the Milestone 2 report
+└── notebooks/
+    ├── 01_exploratory_clustering.ipynb        # audit, scaling, k = 2..6, Ward, profiles, stability
+    ├── 02_k_choice_and_stability.ipynb        # k = 2 vs 3, missing-pollutant rows, cluster-wise Jaccard
+    └── 03_mixture_severity_and_masking.ipynb  # Milestone 2: scaling weights, mixture vs severity,
+                                               # fair k choice, masking entropy, country checks
 ```
 
 ## How to reproduce
@@ -45,7 +50,8 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 # download the CSV into data/ (see above), then:
-jupyter notebook ANLY530_Air_Pollution_Profiles_Combined.ipynb
+jupyter notebook notebooks/01_exploratory_clustering.ipynb
+# then notebooks/02_k_choice_and_stability.ipynb and notebooks/03_mixture_severity_and_masking.ipynb
 ```
 
 Tested with Python 3.10+. Each notebook runs in a few minutes on a laptop or a free Kaggle CPU session. All randomness uses seed 42 unless a stability test varies it. Notebook 01 also runs on Kaggle: https://www.kaggle.com/code/ramatum/week-10
@@ -76,12 +82,33 @@ Three exploratory profiles (k = 3): a lower PM2.5-led majority (86%), high PM2.5
 
 Cluster-wise stability follows Hennig (2007). The NO2-led profile is repeatable but depends on spread-based scaling (standard or robust).
 
+## Milestone 2: mixture or severity, masking and country checks (notebook 03)
+
+| Check | Result |
+|---|---|
+| Weight of CO + NO2 in the distance: standard / robust / min-max | 50.0% / 57.7% / 11.8% (explains why the NO2-led profile dissolves under min-max) |
+| Variance explained by AQI Category: sub-indices / composition | 0.358 / 0.160 (the label mostly records severity) |
+| Variance explained by k = 3: sub-indices / composition | 0.473 / 0.210 |
+| k = 2 vs k = 3: weakest-cluster silhouette | 0.016 vs 0.241 |
+| k = 2 vs k = 3: minimum bootstrap Jaccard | 0.901 vs 0.925 |
+| NO2-led cities that stay together in a composition-only clustering | 87% (a mixture difference) |
+| Ozone-led cities absorbed into a mostly-majority composition cluster | 81% (mainly a severity difference) |
+| Entropy of profiles inside Unhealthy (0 = one profile, 1 = evenly mixed) | 0.99 |
+| Country-balanced resample (max 30 cities per country): Jaccard NO2-led / ozone-led | 0.33 / 0.25 (profiles shaped by a few large countries) |
+| NO2-rich group inside the United States alone | 789 cities, mean NO2 sub-index 18.5 |
+
+Composition is the centered log-ratio of the sub-indices plus one (Aitchison, 1982), which removes overall pollution level.
+
 These are pollution profiles, not health-risk groups. The data has no health outcomes.
+
+## Next steps
+
+Rebuild the analysis on EPA Air Quality System data (2023 to 2025) with known dates, monitor locations, raw concentrations, PM10 and SO2; test stability across seasons, regions and methods (k-means, Ward, DBSCAN); validate internationally with OpenAQ.
 
 ## Limitations
 
-One reading per city at an unknown time, different local times across continents, undocumented collection method, no PM10 or SO2, sub-indices capped at 500, cities only (urban vs rural unknown).
+One reading per city at an unknown time, different local times across continents, undocumented collection method, no PM10 or SO2, sub-indices capped at 500, cities only (urban vs rural unknown), and profile shares depend on a few countries with many cities.
 
-## AI Use
+## AI use
 
-I used Claude, an AI assistant, as a text and coding assistant.
+I used AI for code and text
