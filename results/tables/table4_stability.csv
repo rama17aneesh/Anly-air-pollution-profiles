@@ -1,0 +1,8 @@
+Perturbation,Majority,NO2-led,Ozone-led
+Seeds 0 to 9 (minimum),.999,.992,.991
+"Bootstrap, 50 resamples (minimum)",.990,.903,.967
+"80% subsamples, 20 runs (minimum)",.994,.941,.980
+Robust scaling,.982,.854,.913
+Min-max scaling,.902,.321,.735
+No scaling,.884,.193,.328
+Country-balanced resamples (mean of 20),.90,.33,.25
