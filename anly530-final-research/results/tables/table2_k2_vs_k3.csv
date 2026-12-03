@@ -1,6 +1,0 @@
-Criterion,k = 2,k = 3
-Average silhouette,.620,.615
-Weakest cluster silhouette,.016,.241
-Minimum bootstrap Jaccard (30 resamples),.901,.925
-Share of sub-index variance explained,.283,.473
-Entropy within Moderate / Unhealthy,.12 / .89,.27 / .99

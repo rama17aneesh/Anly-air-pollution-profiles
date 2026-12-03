@@ -1,5 +1,0 @@
-Grouping,Sub-index variance,Composition variance
-AQI category (baseline),.358,.160
-"K-means, k = 2",.283,.025
-"K-means, k = 3",.473,.210
-"Composition-only k-means, k = 3",.215,.459
